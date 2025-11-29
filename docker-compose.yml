@@ -1,0 +1,23 @@
+version: "3.4"
+
+services:
+  # O nosso RabbitMQ (já estava aqui)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  # O Novo SQL Server
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_desafio
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=DevMaster@2025 # Senha do Admin (SA)
+    ports:
+      - "1433:1433"
